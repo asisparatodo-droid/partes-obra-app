@@ -217,6 +217,38 @@ export function PartesList({
         </ul>
       )}
 
+      {/* Banner discreto hacia la plataforma completa Control de Obras */}
+      <aside className="rounded-3xl border border-amber-200 bg-gradient-to-br from-slate-950 to-slate-900 p-4 text-white shadow-sm">
+        <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
+          ¿Llevas varias obras o cuadrillas?
+        </p>
+        <p className="mt-1 text-xs leading-relaxed text-slate-300">
+          Esta app es gratuita y guarda tus partes en este dispositivo. Si necesitas{' '}
+          <strong className="text-white">
+            sincronización en la nube, albaranes, control de costes y acceso para operarios por WhatsApp
+          </strong>
+          , prueba <strong className="text-amber-300">Control de Obras</strong> 30 días gratis sin tarjeta.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <a
+            href="https://controldeobras.michel-ia.eu"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[38px] items-center justify-center rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-400"
+          >
+            Ver Demo Sin Registro
+          </a>
+          <a
+            href="https://wa.me/34660942227?text=Hola%20Michel%2C%20estoy%20probando%20la%20app%20de%20partes%20y%20quiero%20ver%20Control%20de%20Obras"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[38px] items-center justify-center rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-100 hover:bg-slate-700"
+          >
+            WhatsApp soporte
+          </a>
+        </div>
+      </aside>
+
       <ConfirmDialog
         open={Boolean(toDelete)}
         title="¿Eliminar este parte?"

@@ -215,7 +215,7 @@ export function App() {
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-amber-400 hover:bg-slate-800 active:scale-[0.98]"
           >
             <MapPin className="h-4 w-4" />
-            Mapa
+            Zonas
           </button>
         </div>
       </header>

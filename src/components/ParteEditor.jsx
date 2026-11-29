@@ -396,7 +396,7 @@ export function ParteEditor({
                 enterKeyHint="next"
                 value={parte.obra}
                 onChange={(e) => updateField('obra', e.target.value)}
-                placeholder="Ej. 26011 IBIZA HOUSE"
+                placeholder="Ej. Reforma Vivienda C/ Mayor 14"
                 className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400"
               />
             </div>

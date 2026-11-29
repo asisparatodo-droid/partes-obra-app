@@ -1,5 +1,5 @@
 import { DEFAULT_SETTINGS, newId } from '../models/parteModel';
-import { PRESUPUESTO_IBIZA_DEFAULT } from '../data/presupuestoIbiza';
+import { PRESUPUESTO_BASE_REFORMAS } from '../data/presupuestoIbiza';
 
 const DB_NAME = 'partes_obra_local_v1';
 const DB_VERSION = 1;
@@ -84,23 +84,40 @@ export async function saveSettings(settings) {
 export async function getBudgetsState() {
   const row = await runTx(STORE_META, 'readonly', (s) => s.get('budgetsState'));
   if (row?.value && Array.isArray(row.value.budgets) && row.value.budgets.length > 0) {
+    // Limpieza automática de plantillas antiguas privadas si existieran en el dispositivo
+    const cleanedBudgets = row.value.budgets.filter((b) => b.id !== 'ibiza-26011');
+    if (cleanedBudgets.length !== row.value.budgets.length) {
+      const nextBudgets =
+        cleanedBudgets.length > 0
+          ? cleanedBudgets
+          : [
+              {
+                id: 'reformas-base',
+                nombre: 'Plantilla Reformas y Obra General',
+                partidas: PRESUPUESTO_BASE_REFORMAS,
+              },
+            ];
+      const nextState = {
+        activeBudgetId:
+          row.value.activeBudgetId === 'ibiza-26011'
+            ? nextBudgets[0].id
+            : row.value.activeBudgetId,
+        budgets: nextBudgets,
+      };
+      await saveBudgetsState(nextState);
+      return nextState;
+    }
     return row.value;
   }
 
-  // Migración automática desde lista única de partidas o carga inicial de Ibiza House
-  const legacyRow = await runTx(STORE_META, 'readonly', (s) => s.get('partidas'));
-  const initialPartidas =
-    legacyRow && Array.isArray(legacyRow.value)
-      ? legacyRow.value
-      : PRESUPUESTO_IBIZA_DEFAULT;
-
+  // Carga inicial con catálogo genérico de reformas y obra general
   const initialState = {
-    activeBudgetId: 'ibiza-26011',
+    activeBudgetId: 'reformas-base',
     budgets: [
       {
-        id: 'ibiza-26011',
-        nombre: '26011 - IBIZA HOUSE',
-        partidas: initialPartidas,
+        id: 'reformas-base',
+        nombre: 'Plantilla Reformas y Obra General',
+        partidas: PRESUPUESTO_BASE_REFORMAS,
       },
     ],
   };

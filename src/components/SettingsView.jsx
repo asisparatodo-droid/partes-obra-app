@@ -16,7 +16,7 @@ import {
 import { compressImageFile } from '../services/imageUtils';
 import { createEmptyBudget, exportBackupJson, importBackupJson } from '../services/storage';
 import { importPartidasFromFile, parseCsvOrText } from '../services/budgetImporter';
-import { PRESUPUESTO_IBIZA_DEFAULT } from '../data/presupuestoIbiza';
+import { PRESUPUESTO_BASE_REFORMAS } from '../data/presupuestoIbiza';
 
 export function SettingsView({
   settings,
@@ -369,17 +369,17 @@ export function SettingsView({
                 Importar líneas
               </button>
 
-              {activeBudget?.id === 'ibiza-26011' && (
+              {activeBudget?.id === 'reformas-base' && (
                 <button
                   type="button"
                   onClick={async () => {
-                    await updateActiveBudgetPartidas(PRESUPUESTO_IBIZA_DEFAULT);
-                    showToast('Restauradas las 42 partidas de Ibiza House');
+                    await updateActiveBudgetPartidas(PRESUPUESTO_BASE_REFORMAS);
+                    showToast('Restaurada la plantilla base de reformas');
                   }}
                   className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  Restaurar Ibiza House
+                  Restaurar plantilla base
                 </button>
               )}
             </div>
@@ -459,7 +459,7 @@ export function SettingsView({
               type="text"
               value={form.obraDefault}
               onChange={(e) => setForm({ ...form, obraDefault: e.target.value })}
-              placeholder="Ej. 26011 IBIZA HOUSE"
+              placeholder="Ej. Reforma Vivienda C/ Mayor 14"
               className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900"
             />
           </div>
