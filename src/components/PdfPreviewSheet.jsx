@@ -148,14 +148,14 @@ export function PdfPreviewSheet({ parte, settings, onBack, onEdit, showToast }) 
           </button>
         </div>
 
-        <p className="text-center text-[11px] font-medium text-slate-500">
+        <p className="break-all text-center text-[11px] font-medium text-slate-500">
           Archivo: <span className="font-mono text-slate-700">{pdfBundle.filename}</span>
         </p>
       </div>
 
       {/* Vista previa visual del documento A4 (siempre nítida en móvil y escritorio) */}
-      <div className="overflow-x-auto rounded-3xl border border-slate-300 bg-white p-4 sm:p-6 shadow-sm">
-        <div className="min-w-[300px] space-y-2.5 text-[11px] text-black">
+      <div className="overflow-x-auto rounded-3xl border border-slate-300 bg-white p-3 sm:p-6 shadow-sm">
+        <div className="w-full min-w-0 space-y-2.5 text-[11px] text-black">
           {settings.logoDataUrl && (
             <div className="flex justify-end">
               <img src={settings.logoDataUrl} alt="Logo" className="h-10 object-contain" />

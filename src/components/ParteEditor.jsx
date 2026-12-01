@@ -486,7 +486,7 @@ export function ParteEditor({
                     value={sub.nombre}
                     onChange={(e) => updateSubcontrataName(sub.id, e.target.value)}
                     placeholder="Empresa / Subcontrata (ej. DAVSA)"
-                    className="min-h-[44px] flex-1 rounded-xl border border-sky-300 bg-white px-3 py-1.5 text-sm font-extrabold uppercase text-slate-900 placeholder:normal-case placeholder:font-normal placeholder:text-slate-400"
+                    className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-sky-300 bg-white px-3 py-1.5 text-sm font-extrabold uppercase text-slate-900 placeholder:normal-case placeholder:font-normal placeholder:text-slate-400"
                   />
                   <button
                     type="button"
@@ -698,7 +698,7 @@ export function ParteEditor({
                     value={alb.numero}
                     onChange={(e) => updateAlbaran(alb.id, 'numero', e.target.value)}
                     placeholder="Nº Albarán"
-                    className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
+                    className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
                   />
                   <input
                     type="text"
@@ -706,7 +706,7 @@ export function ParteEditor({
                     value={alb.fecha}
                     onChange={(e) => updateAlbaran(alb.id, 'fecha', e.target.value)}
                     placeholder="DD/MM/AA"
-                    className="w-28 rounded-xl border border-slate-300 bg-white px-3 py-2 text-center text-sm"
+                    className="w-24 shrink-0 rounded-xl border border-slate-300 bg-white px-2 py-2 text-center text-sm"
                   />
                   <button
                     type="button"
@@ -771,7 +771,7 @@ export function ParteEditor({
                     value={h.persona}
                     onChange={(e) => updateHora(h.id, 'persona', e.target.value)}
                     placeholder="Trabajador"
-                    className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
+                    className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
                   />
                   <input
                     type="text"
@@ -780,7 +780,7 @@ export function ParteEditor({
                     value={h.horas}
                     onChange={(e) => updateHora(h.id, 'horas', e.target.value)}
                     placeholder="8"
-                    className="w-20 rounded-xl border border-slate-300 bg-white px-3 py-2 text-center text-sm font-bold"
+                    className="w-16 shrink-0 rounded-xl border border-slate-300 bg-white px-2 py-2 text-center text-sm font-bold"
                   />
                   <button
                     type="button"
