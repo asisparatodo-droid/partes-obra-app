@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ClipboardList, PlusCircle, Settings, HardHat, MapPin } from 'lucide-react';
 import {
   createNewParte,
+  createSampleParte,
   DEFAULT_SETTINGS,
   duplicateParteForToday,
   extractSuggestions,
@@ -80,6 +81,17 @@ export function App() {
     setIsEditingNew(true);
     setView('editor');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLoadSample = async () => {
+    try {
+      const ejemplo = createSampleParte();
+      await saveParte(ejemplo);
+      await reloadData();
+      showToast('Parte de ejemplo cargado');
+    } catch {
+      showToast('No se pudo cargar el parte de ejemplo', 'error');
+    }
   };
 
   const handleDuplicate = (sourceParte) => {
@@ -230,6 +242,7 @@ export function App() {
           <PartesList
             partes={partes}
             onCreateNew={handleCreateNew}
+            onLoadSample={handleLoadSample}
             onDuplicate={handleDuplicate}
             onEdit={handleEdit}
             onOpenPdf={handleOpenPdf}

@@ -193,6 +193,68 @@ export const duplicateParteForToday = (source) => {
   };
 };
 
+export const createSampleParte = () => {
+  const today = getTodayISO();
+  const shortDate = formatDateParts(today).short;
+
+  return {
+    id: newId(),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    tipo: 'diario',
+    tituloPdf: 'PARTE DIARIO DE OBRA',
+    obra: 'Reforma Integral Villa Cala Tarida (Ejemplo)',
+    fecha: today,
+    empresa: 'Construcciones M-IA Demo S.L.',
+    encargado: 'Michel Soler',
+    bloques: {
+      subcontratas: true,
+      albaranes: true,
+      incidencias: true,
+      horas: true,
+      materiales: false,
+      fotos: false,
+      firma: false,
+    },
+    subcontratas: [
+      {
+        id: newId(),
+        nombre: 'Estructuras y Albañilería Mediterráneo',
+        filas: [
+          createFilaSubcontrata('Carlos Ruiz', 'Oficial 1ª', 'Replanteo y levantamiento de tabiquería en planta baja (Zona B)'),
+          createFilaSubcontrata('David Torres', 'Peón especialista', 'Amasado, acopio de ladrillo hueco doble y limpieza de tajos'),
+        ],
+      },
+      {
+        id: newId(),
+        nombre: 'Instalaciones Eléctricas Pitiusas',
+        filas: [
+          createFilaSubcontrata('Laura Marí', 'Electricista', 'Tendido de corrugado y cajas de registro en salón y cocina'),
+        ],
+      },
+    ],
+    albaranes: [
+      {
+        id: newId(),
+        numero: 'ALB-2026-0418',
+        fecha: shortDate,
+        descripcion: '4 palets de ladrillo hueco doble + 25 sacos de mortero M-7,5',
+      },
+    ],
+    incidencias: 'Jornada sin incidencias. Se coordina entrada de hormigonera para mañana a las 08:30h.',
+    horas: [
+      { id: newId(), persona: 'Carlos Ruiz', oficio: 'Oficial 1ª', horas: '8', notas: 'Tabiquería salón' },
+      { id: newId(), persona: 'David Torres', oficio: 'Peón', horas: '8', notas: 'Acopio y apoyo' },
+    ],
+    materiales: [],
+    fotos: [],
+    firma: {
+      dataUrl: '',
+      firmante: 'Michel Soler',
+    },
+  };
+};
+
 export const extractSuggestions = (partes = []) => {
   const obras = new Set();
   const empresas = new Set();

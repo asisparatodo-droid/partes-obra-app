@@ -16,6 +16,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 export function PartesList({
   partes,
   onCreateNew,
+  onLoadSample,
   onDuplicate,
   onEdit,
   onOpenPdf,
@@ -128,6 +129,16 @@ export function PartesList({
               ? 'Crea tu primer parte en menos de un minuto y compártelo directamente en PDF por WhatsApp o Email.'
               : 'Prueba con otro nombre de obra, fecha o subcontrata.'}
           </p>
+          {partes.length === 0 && onLoadSample && (
+            <button
+              type="button"
+              onClick={onLoadSample}
+              className="mt-5 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border-2 border-slate-900 bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800 active:scale-[0.98] transition"
+            >
+              <FileText className="h-4 w-4 text-amber-400" />
+              Cargar parte de ejemplo
+            </button>
+          )}
         </div>
       ) : (
         <ul className="space-y-3">
